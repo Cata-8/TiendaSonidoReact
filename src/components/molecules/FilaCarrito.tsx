@@ -1,5 +1,5 @@
-import type { ItemCarrito } from "../../types/Producto";
-import { formatearPrecio } from "../../utils/Formato";
+import type { ItemCarrito } from "../../types/producto";
+import { formatearPrecio } from "../../utils/formato";
 
 interface FilaCarritoProps{
     item: ItemCarrito;

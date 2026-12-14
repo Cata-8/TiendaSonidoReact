@@ -1,5 +1,5 @@
 import Boton from "../atoms/Boton";
-import { formatearPrecio } from "../../utils/Formato";
+import { formatearPrecio } from "../../utils/formato";
 
 interface CardProductoProps{
     id: string;

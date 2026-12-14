@@ -1,4 +1,4 @@
-import { formatearPrecio } from "../../utils/Formato";
+import { formatearPrecio } from "../../utils/formato";
 
 interface ResumenCompraProps{
     unidades: number;
