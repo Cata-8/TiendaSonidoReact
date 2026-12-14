@@ -138,6 +138,14 @@ function Navbar(){
                                         Panel admin
                                     </Link>
                                 )}
+
+                                {/* NUEVO: solo para clientes */}
+                                {usuario.rol === "cliente" && (
+                                    <Link className="btn btn-outline-secondary" to="/mis-mensajes" onClick={cerrarMenus}>
+                                        Mis mensajes
+                                    </Link>
+                                )}
+
                                 <Link className="btn btn-outline-secondary" to="/usuario" onClick={cerrarMenus}>
                                     Mi cuenta
                                 </Link>

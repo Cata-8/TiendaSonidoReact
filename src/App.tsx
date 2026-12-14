@@ -22,6 +22,7 @@ import PreguntasFrecuentes from "./paginas/PreguntasFrecuentes";
 import AccesoDenegado from './paginas/AccesoDenegado';
 import MensajesAdmin from './paginas/admin/MensajesAdmin';
 import RutaProtegida from './components/organismos/RutaProtegida';
+import MisMensajes from './paginas/MisMensajes';
 
 function App() {
 
@@ -46,6 +47,11 @@ function App() {
         <Route element={<RutaProtegida />}>
           <Route path="/usuario" element={<Usuario/>} />
           <Route path="/pago" element={<Pago/>} />
+        </Route>
+        <Route element={<RutaProtegida />}>
+          <Route path="/usuario" element={<Usuario/>} />
+          <Route path="/pago" element={<Pago/>} />
+          <Route path="/mis-mensajes" element={<MisMensajes/>} />
         </Route>
 
         <Route path="*" element={<NoEncontrada/>} />

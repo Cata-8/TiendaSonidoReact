@@ -2,11 +2,17 @@ import { useState } from "react";
 import CampoFormulario from "../molecules/CampoFormulario";
 import { mensajeDeError } from "../../services/api";
 import { contactosApi } from "../../services/contactosApi";
+import { useSesion } from "../../store/sesion";   // NUEVO
 
 function FormularioContacto(){
 
-    const [nombre, setNombre] = useState("");
-    const [correo, setCorreo] = useState("");
+    // NUEVO: si hay sesión iniciada, el formulario parte con el nombre y el correo de la cuenta
+    const { usuario } = useSesion();
+    const nombreInicial = usuario ? `${usuario.nombre} ${usuario.apellidos}`.trim() : "";
+    const correoInicial = usuario?.correo ?? "";
+
+    const [nombre, setNombre] = useState(nombreInicial);
+    const [correo, setCorreo] = useState(correoInicial);
     const [mensaje, setMensaje] = useState("");
 
     const manejarEnvio = async (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -33,8 +39,8 @@ function FormularioContacto(){
             // POST /api/contactos (microservicio de mensajería)
             await contactosApi.enviar(nombre.trim(), correo.trim(), mensaje.trim());
             alert("Formulario enviado correctamente");
-            setNombre("");
-            setCorreo("");
+            setNombre(nombreInicial);   // NUEVO: antes era ""
+            setCorreo(correoInicial);   // NUEVO: antes era ""
             setMensaje("");
         } catch (error) {
             alert(mensajeDeError(error));

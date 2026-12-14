@@ -32,5 +32,8 @@ export const contactosApi = {
         body: JSON.stringify({ respuesta }),
     }),
 
+    // Cualquier usuario con sesión: devuelve solo SUS mensajes
+    misMensajes: () => pedir<Contacto[]>(`${base}/mios`),
+
     eliminar: (id: number) => pedir<void>(`${base}/${id}`, { method: "DELETE" }),
 };
