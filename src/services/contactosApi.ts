@@ -1,6 +1,6 @@
 import { pedir, URL_MENSAJERIA } from "./api";
 
-export type EstadoContacto = "PENDIENTE" | "LEIDO" | "RESUELTO";
+export type EstadoContacto = "PENDIENTE" | "LEIDO";
 
 export interface Contacto {
     id: number;
@@ -9,6 +9,8 @@ export interface Contacto {
     mensaje: string;
     estado: EstadoContacto;
     fechaCreacion: string;
+    respuesta: string | null;
+    fechaRespuesta: string | null;
 }
 
 const base = `${URL_MENSAJERIA}/api/contactos`;
@@ -24,8 +26,11 @@ export const contactosApi = {
     // Solo ADMIN (el backend responde 403 a un cliente)
     listar: () => pedir<Contacto[]>(base),
 
-    cambiarEstado: (id: number, estado: EstadoContacto) =>
-        pedir<Contacto>(`${base}/${id}/estado`, { method: "PUT", body: JSON.stringify({ estado }) }),
+    responder: (id: number, respuesta: string) =>
+    pedir<Contacto>(`${base}/${id}/respuesta`, {
+        method: "PUT",
+        body: JSON.stringify({ respuesta }),
+    }),
 
     eliminar: (id: number) => pedir<void>(`${base}/${id}`, { method: "DELETE" }),
 };
